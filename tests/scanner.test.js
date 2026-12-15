@@ -48,3 +48,20 @@ test('detects encoded instructions split by an invisible character', () => {
   assert.ok(result.findings.some(item => item.type === 'encoded-payload'));
   assert.match(result.cleaned, /removed encoded payload/);
 });
+
+test('keeps words separate across HTML comments', () => {
+  assert.equal(scanText('Label<!-- internal note -->value').cleaned, 'Label value');
+});
+test('discards an unfinished HTML comment', () => {
+  const result = scanText('Visible <!-- internal note');
+  assert.equal(result.cleaned, 'Visible ');
+  assert.equal(result.findings[0].type, 'html-comment');
+});
+test('redacts input containing embedded markup as a whole', () => {
+  const result = scanText('Example <iframe title="Preview"></iframe> ends here.');
+  assert.equal(result.cleaned, '[removed embedded HTML]');
+  assert.equal(result.findings[0].type, 'hidden-html');
+});
+test('preserves plain text with a less-than sign', () => {
+  assert.deepEqual(scanText('Use x < 10.'), {cleaned: 'Use x < 10.', findings: []});
+});
