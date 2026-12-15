@@ -1,6 +1,6 @@
 # PromptSentinel
 
-Scan issue, pull request, and comment text before passing it to an AI agent. The action removes HTML comments, invisible Unicode controls, active embedded HTML, and encoded strings only when decoded text matches known prompt instruction patterns. It writes sanitized text and JSON findings to step outputs. Choose warn, label, or fail behavior.
+Scan issue, pull request, and comment text before passing it to an AI agent. The action removes HTML comments, invisible Unicode controls, and encoded strings only when decoded text matches known prompt instruction patterns. If it detects active embedded HTML, it replaces that input with a redaction marker. It writes filtered text and JSON findings to step outputs. Choose warn, label, or fail behavior.
 
 A second check scans workflow YAML for event text inserted into prompt-like commands in jobs that also use secrets and write permissions.
 
