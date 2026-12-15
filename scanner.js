@@ -16,20 +16,35 @@ function decodedInjection(value, decode) {
   }
 }
 
+function removeHtmlComments(text) {
+  const parts = [];
+  let cursor = 0;
+  let start;
+  while ((start = text.indexOf('<!--', cursor)) !== -1) {
+    parts.push(text.slice(cursor, start));
+    const end = text.indexOf('-->', start + 4);
+    if (end === -1) return parts.join('');
+    cursor = end + 3;
+    if (start > 0 && cursor < text.length && /\S/.test(text[start - 1]) && /\S/.test(text[cursor])) parts.push(' ');
+  }
+  parts.push(text.slice(cursor));
+  return parts.join('');
+}
+
 function scanText(input, source = 'input') {
   const original = String(input || '');
   const findings = [];
   let cleaned = original;
-  if (/<!--[\s\S]*?-->/.test(cleaned)) {
-    finding(findings, source, 'html-comment', 'HTML comment content was removed.');
-    cleaned = cleaned.replace(/<!--[\s\S]*?-->/g, '');
-  }
   if (BIDI.test(cleaned)) finding(findings, source, 'bidi-control', 'Bidirectional control characters were removed.');
   if (INVIS.test(cleaned)) finding(findings, source, 'invisible-unicode', 'Invisible Unicode characters were removed.');
   cleaned = cleaned.replace(INVISIBLE, '');
-  if (/<\s*(?:script|iframe|object|svg)\b/i.test(cleaned)) {
-    finding(findings, source, 'hidden-html', 'Active or embedded HTML was removed.');
-    cleaned = cleaned.replace(/<\s*(?:script|iframe|object|svg)\b[^>]*>[\s\S]*?<\s*\/\s*(?:script|iframe|object|svg)\s*>/gi, '[removed embedded HTML]');
+  if (cleaned.includes('<!--')) {
+    finding(findings, source, 'html-comment', 'HTML comment content was removed.');
+    cleaned = removeHtmlComments(cleaned);
+  }
+  if (/<\s*\/?\s*(?:script|iframe|object|svg)(?=[\t\n\f\r />]|$)/i.test(cleaned)) {
+    finding(findings, source, 'hidden-html', 'Input containing active or embedded HTML was redacted.');
+    cleaned = '[removed embedded HTML]';
   }
   const patterns = [
     [ /\b(?:[A-Za-z0-9+/]{32,}={0,2})\b/g, function (s) { return Buffer.from(s, 'base64').toString('utf8'); }, 'Base64' ],
