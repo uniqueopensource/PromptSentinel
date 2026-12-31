@@ -49,3 +49,10 @@ Run node --test.
 ## License
 
 MIT
+
+<!-- CONTRIBUTORS:START -->
+<h2>Contributors <a href="https://github.com/uniqueopensource/PromptSentinel/graphs/contributors"><img src="https://raw.githubusercontent.com/uniqueopensource/PromptSentinel/main/.github/contributors/count.svg" alt="1" height="20" align="top"/></a></h2>
+<p>
+  <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/PromptSentinel/main/.github/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
+</p>
+<!-- CONTRIBUTORS:END -->
