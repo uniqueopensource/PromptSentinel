@@ -1,0 +1,21 @@
+name: Triage issue
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+  issues: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: sentinel
+        uses: uniqueopensource/PromptSentinel@main
+        with:
+          policy: fail
+      - name: Pass sanitized issue text to the agent
+        if: steps.sentinel.outputs.has-findings == 'false'
+        env:
+          ISSUE_TEXT: ${{ steps.sentinel.outputs.cleaned-text }}
+        run: your-agent --input-env ISSUE_TEXT

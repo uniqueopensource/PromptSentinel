@@ -1,4 +1,32 @@
-# PromptSentinel
+<div align="center">
+
+<h1>PromptSentinel</h1>
+
+**Scan untrusted GitHub text before an AI agent reads it.**
+
+Catch hidden prompt injection in issues, pull requests and comments.
+
+[Website](https://uniqueoss.com) · [Releases](https://github.com/uniqueopensource/PromptSentinel/releases) · [Issues](https://github.com/uniqueopensource/PromptSentinel/issues)
+
+[![Tests](https://github.com/uniqueopensource/PromptSentinel/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/uniqueopensource/PromptSentinel/actions/workflows/test.yml)
+[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/PromptSentinel?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/PromptSentinel/stargazers)
+[![License](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
+
+</div>
+
+Run one of these in your repository. It saves the workflow, ready for you to edit.
+
+**Windows (PowerShell)**
+
+```powershell
+New-Item -ItemType Directory -Force .github/workflows | Out-Null; irm https://raw.githubusercontent.com/uniqueopensource/PromptSentinel/main/docs/workflow.yml -OutFile .github/workflows/promptsentinel.yml
+```
+
+**macOS and Linux (Terminal)**
+
+```sh
+curl -fsSL --create-dirs -o .github/workflows/promptsentinel.yml https://raw.githubusercontent.com/uniqueopensource/PromptSentinel/main/docs/workflow.yml
+```
 
 Scan issue, pull request, and comment text before passing it to an AI agent. The action removes HTML comments, invisible Unicode controls, and encoded strings only when decoded text matches known prompt instruction patterns. If it detects active embedded HTML, it replaces that input with a redaction marker. It writes filtered text and JSON findings to step outputs. Choose warn, label, or fail behavior.
 
